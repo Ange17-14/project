@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angelina's site</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+    <div class="top-nav">
+        <div class="container">
+            <a href="#home" class="logo">PORTFOLIO</a>
+
+            <button id="theme-toggle" aria-label="Переключить тему" title="Сменить тему">
+               <span class="theme-icon">💡</span> 
+           </button>
+            
+            <nav>
+                <ul>
+                    <li><a href="#home" class="active">ГЛАВНАЯ</a></li>
+                    <li><a href="#about">ОБО МНЕ</a></li>
+                    <li><a href="#skills">НАВЫКИ</a></li>
+                    <li><a href="#projects">ПРОЕКТЫ</a></li>
+                    <li><a href="#contact">КОНТАКТЫ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <header id="home">
+        <div class="hero">
+            <div class="hero-content">
+                <div class="avatar-wrapper">
+                    <img src="avatar.gif"
+                         alt="Ангелина Кравецкая"
+                         class="avatar"
+                         loading="lazy">
+                </div>
+
+                <div class="text-content">
+                    <h1>Hello,<br>Welcome here!</h1>
+                    <p class="tagline">I'm Software Engineer (in progress)</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section id="about">
+            <h2>Обо мне</h2>
+            <div class="about-grid">
+
+                <div class="card about-text">
+                    <p>
+                        Меня зовут Ангелина, я учусь на втором курсе факультета Computer Science
+                        в Torayghyrov University в Павлодаре.
+                    </p>
+                    <p>
+                        Сейчас я активно развиваюсь в backend-разработке.
+                        Я на пути от «хочу понять, как это работает»
+                        к «хочу строить вещи, которые реально полезны людям».
+                    </p>
+                    <p>
+                        Помимо университетской жизни я активно занимаюсь спортом,
+                        много читаю, изучаю языки и провожу время с семьёй и друзьями.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>IT-направления</h3>
+                    <p>Сейчас активно изучаю:</p>
+                    <div class="skills-list">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">C++</span>
+                        <span class="skill-tag">Веб-разработка</span>
+                        <span class="skill-tag">AI / Машинное обучение</span>
+                        <span class="skill-tag">Data Science & Analytics</span>
+                        <span class="skill-tag">Кибербезопасность</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Навыки</h2>
+            
+            <div class="skills-grid">
+                <!-- Hard Skills -->
+                <div class="card">
+                    <h3>Hard Skills</h3>
+                    <div class="skills-list">
+                        <span class="skill-tag">Анализ данных</span>
+                        <span class="skill-tag">WEB-разработка</span>
+                        <span class="skill-tag">Создание телеграм ботов</span>
+                        <span class="skill-tag">Работа с GIT</span>
+                        <span class="skill-tag">Чтение технической документации</span>
+                        <span class="skill-tag">Английский B2</span>
+                    </div>
+                </div>
+                
+                <!-- Soft Skills -->
+                <div class="card">
+                    <h3>Soft Skills</h3>
+                    <div class="skills-list">
+                        <span class="skill-tag">Коммуникабельность</span>
+                        <span class="skill-tag">Тайм-менеджмент</span>
+                        <span class="skill-tag">Работа в команде</span>
+                        <span class="skill-tag">Дисциплина</span>
+                        <span class="skill-tag">Организованность</span>
+                        <span class="skill-tag">Умение вести переговоры</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>Проекты</h2>
+
+            <div class="project">
+                <div class="project-mockup">
+                    <img src="image1.png" 
+                         alt="TOUGRAM project preview"
+                         loading="lazy">
+                </div>
+
+                <div class="project-info">
+                    <h3>Tougram</h3>
+                    <p>
+                        TOUgram - это социальная сеть для студентов в рамках 
+                        нашего университета. 
+                    </p>
+                    <p>
+                        Я отвечала за создание всех внутренних систем:
+                        авторизацию, управление постами, сообществами и, главное, 
+                        за устойчивое сохранение и управление данными проекта.
+                    </p>
+                </div>
+            </div>
+
+            <div class="project reverse">
+                <div class="project-mockup">
+                    <img src="image2.png" 
+                         alt="Finance Telegram Bot preview"
+                         loading="lazy">
+                </div>
+
+                <div class="project-info">
+                    <h3>Finance Telegram Bot</h3>
+                    <p>
+                       Телеграм-бот для персонального учёта финансов.
+                       Реализован на Python с использованием Aiogram и SQLite.
+                    </p>
+                    <p>
+                       Бот позволяет добавлять доходы и расходы, распределять их по категориям,
+                       просматривать статистику и анализировать траты за выбранный период.
+                    </p>
+                    <p>
+                       В проекте реализована работа с пользовательскими состояниями (FSM),
+                       валидация входных данных и структурированное хранение информации.
+                       Проект полностью разработан самостоятельно — от проектирования логики
+                       до реализации и тестирования.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">         
+            <h2>Связаться со мной</h2>
+            <div class="card" style="text-align: center;">
+                <p style="font-size: 1.15rem; margin-bottom: 2rem; max-width: 700px; margin-left: auto; margin-right: auto;">
+                    Используйте любой удобный способ для связи!
+                </p>
+
+                <div style="margin: 2rem 0; font-size: 1.15rem;">
+                    📧 <a href="mailto:kkrvck@mail.ru" style="color: var(--accent); text-decoration: none; font-weight: 500;">
+                        kkrvck@mail.ru
+                    </a>
+                </div>
+
+                <div class="social-links" style="margin-top: 2.5rem; font-size: 2.4rem;">
+                    <a href="https://t.me/kkrvck" target="blank" rel="noopener" aria-label="Telegram">
+                        <i class="fab fa-telegram-plane"></i>
+                    </a>
+                    <a href="https://instagram.com/kkrvck" target="blank" rel="noopener" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://github.com/ange17" target="blank" rel="noopener" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© <script>document.write(new Date().getFullYear());</script>Made by Angelina Kravetskaya CS-202</p>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const sections   = document.querySelectorAll('section[id]');
+        const navLinks   = document.querySelectorAll('.top-nav nav a[href^="#"]');
+
+        function updateActiveLink() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (window.pageYOffset >= sectionTop - 120) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        updateActiveLink();
+        window.addEventListener('scroll', updateActiveLink);
+        window.addEventListener('resize', updateActiveLink);
+    });
+    </script>
+
+<script>
+  const toggle = document.getElementById('theme-toggle');
+  const html = document.documentElement;
+  const icon = toggle?.querySelector('.theme-icon');
+
+  function setTheme(theme) {
+    if (theme === 'light') {
+      html.setAttribute('data-theme', 'light');
+      if (icon) icon.textContent = '🌙';
+      localStorage.setItem('theme', 'light');
+    } else {
+      html.removeAttribute('data-theme');
+      if (icon) icon.textContent = '💡';
+      localStorage.setItem('theme', 'dark');
+    }
+  }
+
+  const saved = localStorage.getItem('theme');
+
+  if (saved === 'light') {
+    setTheme('light');
+  } else if (saved === 'dark') {
+    setTheme('dark');
+  } else {
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+      setTheme('light');
+    } else {
+      setTheme('dark'); // сайт по умолчанию тёмный 
+    }
+  }
+  //Клик по кнопке
+  toggle?.addEventListener('click', () => {
+    if (html.hasAttribute('data-theme')) {
+      setTheme('dark');
+    } else {
+      setTheme('light');
+    }
+  });
+</script>
+
+</body>
+</html>

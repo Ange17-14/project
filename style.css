@@ -1,0 +1,426 @@
+:root {
+  --bg:            #181428;
+  --bg-alt:        #16141f;
+  --surface:       rgba(30, 25, 45, 0.65);       /* полупрозрачный фон карточек/панелей */
+  --surface-hover: rgba(45, 35, 65, 0.75);       /* фон карточек при наведении */
+
+  --accent:        #00d4ff;       /*цвета для градиента */
+  --accent-glow:   #5f4054;                     
+  --accent-dark:   #0088cc;
+
+  --text:          #f0f0f5;
+  --text-light:    #d0d0e0;
+  --text-sub:      #a0a0c0;
+
+  --radius-sm:     0.75rem; /*радиус скругления*/
+  --radius-md:     1.25rem;
+
+  --shadow-sm:     0 8px 24px rgba(0,0,0,0.45);
+  --shadow-md:     0 20px 40px rgba(0,0,0,0.55), 0 0 0 1px rgba(0,212,255,0.08);
+  --shadow-glow:   0 0 30px rgba(0,212,255,0.25), 0 0 60px rgba(255,0,170,0.12);
+
+  --transition:    all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);    /*плавная анимация*/
+  --transition-fast: all 0.22s ease-out;
+}
+
+/* Светлая тема */
+[data-theme="light"] {
+  --bg:            #d1d1d1;
+  --bg-alt:        #987d7d;
+  --surface:       rgba(201, 193, 193, 0.78);
+  --surface-hover: rgba(240, 245, 255, 0.92);
+
+  --accent:        #0066cc;
+  --accent-glow:   #84576d;
+  --accent-dark:   #004488;
+
+  --text:          #1a1a2e;
+  --text-light:    #4a4a68;
+  --text-sub:      #6a6a8a;
+
+  --shadow-sm:     0 8px 24px rgba(76, 69, 69, 0.12);
+  --shadow-md:     0 20px 40px rgba(57, 53, 53, 0.18), 0 0 0 1px rgba(0,0,0,0.06);
+  --shadow-glow:   0 0 30px rgba(0, 102, 204, 0.18), 0 0 60px rgba(255,51,153,0.10);
+
+}
+
+/* градиенты в светлой теме */
+[data-theme="light"] h1,
+[data-theme="light"] h2,
+[data-theme="light"] h3,
+[data-theme="light"] .logo {
+  background: linear-gradient(90deg, #252541, var(--accent), var(--accent-glow), #1a1a2e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* hero и других элементов с градиентом текста (анимированный перелив) */
+[data-theme="light"] .text-content h1 {
+  animation: gradientTextLight 12s ease infinite;
+}
+
+@keyframes gradientTextLight {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ослабление светлой темы */
+[data-theme="light"] .avatar:hover,
+[data-theme="light"] .skill-tag:hover,
+[data-theme="light"] .social-links a:hover {
+  filter: brightness(1.1);
+}
+
+#theme-toggle {
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  cursor: pointer;
+  color: var(--text-sub);
+  transition: var(--transition-fast);
+  padding: 0.5rem;
+}
+
+#theme-toggle:hover {
+  color: var(--accent);
+  transform: scale(1.18);
+}
+
+[data-theme="light"] #theme-toggle .theme-icon {
+  content: '🌙';  
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;   /*плавная прокрутка*/
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+  min-height: 100dvh;
+}
+
+/* Общий стиль для всех заголовков с анимацией перелива */
+h1, h2, h3 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  /* Градиент как у h1 */
+  background: linear-gradient(90deg, #ffffff, var(--accent), var(--accent-glow), #ffffff);
+  background-size: 400% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientText 18s ease infinite;
+}
+
+/* Настройка размеров для h2 */
+h2 {
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+/* Настройка размеров для h3 */
+h3 {
+  font-size: 1.45rem;
+  margin-bottom: 1rem;
+}
+
+p {
+  color: var(--text-light);
+  max-width: 65ch;
+}
+
+p + p {
+  margin-top: 1.2rem;
+}
+
+.container {
+  width: min(90%, 1180px);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+/* header и навигация */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(15, 13, 23, 0.88);
+  backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid rgba(0, 212, 255, 0.15);
+  padding: 1rem 0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.top-nav .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.logo {
+  font-size: 2.1rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--accent), var(--accent-glow), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-decoration: none;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  margin: 0;
+}
+
+nav a {
+  color: rgba(245, 233, 226, 0.88);
+  text-decoration: none;
+  font-size: 1.12rem;
+  font-weight: 500;
+  padding: 0.5rem 0.3rem;
+  position: relative;
+  transition: var(--transition);
+}
+
+nav a:hover,
+nav a.active {
+  color: white;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 0;
+  height: 3px;
+  background: var(--accent);
+  transform: translateX(-50%);
+  transition: width 0.4s ease;
+  border-radius: 3px;
+}
+
+nav a.active::after {
+  width: 100%;
+  background: var(--accent);
+}
+
+/* hero */
+.hero-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4rem, 8vw, 10rem);
+  flex-wrap: wrap;
+  padding: 2rem 0;
+  min-height: calc(100dvh - 80px);
+}
+
+.avatar {
+  width: clamp(220px, 40vw, 340px);
+  height: clamp(220px, 40vw, 340px);
+  margin-left: 110px;
+  object-fit: cover;
+  border-radius: 80%;
+  border: 3px solid rgba(0, 212, 255, 0.15);
+  box-shadow: var(--shadow-glow), var(--shadow-md);
+  transition: var(--transition);
+}
+
+.avatar:hover {
+  transform: scale(1.08) translateY(-10px);
+  box-shadow: 0 0 60px rgba(0, 212, 255, 0.4);
+}
+
+.text-content h1 {
+  font-size: clamp(3.8rem, 10vw, 7.5rem);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  color: transparent;
+  animation: gradientText 14s ease infinite;
+  white-space: nowrap;
+  padding: 0 0.4em;
+}
+
+@keyframes gradientText {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.tagline {
+  font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+  font-weight: 400;
+  color: var(--text-light);
+  max-width: 620px;
+  margin-top: 1.5rem;
+  margin-left: 55px;
+}
+
+.about-grid {                            /* ОБО МНЕ */
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem;
+  align-items: stretch;
+}
+
+.about-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.card {
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 212, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: 2.2rem;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-14px);
+  box-shadow: var(--shadow-glow);
+  background: var(--surface-hover);
+}
+
+.skills-grid {                                                 /* навыки*/
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.skills-grid h3 {
+  text-align: center;
+  margin-bottom: 1.6rem;
+  color: var(--accent);
+  font-size: 1.45rem;
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.1rem;
+  justify-content: center;
+}
+
+.skill-tag {
+  background: rgba(0, 212, 255, 0.08);
+  color: var(--accent);
+  padding: 0.55rem 1.3rem;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: var(--transition-fast);
+}
+
+.skill-tag:hover {
+  background: linear-gradient(90deg, rgba(105, 145, 153, 0.25), rgba(255,0,170,0.18));
+  color: white;
+  transform: translateY(-3px);
+}
+/* проекты*/
+.project {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 4.5rem;
+  align-items: center;
+  background: var(--surface);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(0, 212, 255, 0.14);
+  border-radius: var(--radius-md);
+  padding: clamp(2.8rem, 4vw, 4rem);
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+}
+
+.project:hover {
+  background: var(--surface-hover);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-12px);
+}
+
+.project-mockup img {
+  width: 100%;
+  max-width: 560px;
+  display: block;
+  filter: drop-shadow(0 25px 50px rgba(0,0,0,0.6));
+  transition: var(--transition);
+}
+
+.project:hover .project-mockup img {
+  transform: scale(1.05) translateY(-8px);
+}
+
+.project-info h3 {
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  font-weight: 800;
+  margin-bottom: 1.4rem;
+}
+
+.project-info p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-light);
+  margin-bottom: 3rem;
+  max-width: 520px;
+}
+
+.project.reverse {
+  grid-template-columns: 1fr 1.25fr;
+}
+
+.project.reverse .project-mockup {                     /*шахматка для проектов*/
+  order: 2;
+}
+
+.project.reverse .project-info {
+  order: 1;
+}
+
+.social-links a {
+  color: var(--text-sub);
+  font-size: 2.2rem;
+  margin: 0 1rem;
+  transition: var(--transition);
+}
+
+.social-links a:hover {
+  color: var(--accent);
+  transform: scale(1.3) translateY(-4px);
+  text-shadow: 0 0 20px rgb(255, 255, 255);
+}
+
+/* Footer */
+footer {
+  background: #1e1b2e;
+  padding: 5rem 0 3rem;
+  text-align: center;
+  color: var(--text-sub);
+  border-top: 1px solid rgba(0, 212, 255, 0.08);
+}
